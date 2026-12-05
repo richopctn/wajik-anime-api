@@ -7,3 +7,5 @@ npm-debug.log*
 Thumbs.db
 Desktop.ini
 AGENTS.md
+.vercel
+.env*

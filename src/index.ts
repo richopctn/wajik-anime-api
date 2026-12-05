@@ -6,6 +6,7 @@ import otakudesuRouter from "@routes/otakudesu.routes.js";
 import samehadakuRouter from "@routes/samehadaku.routes.js";
 import kuramanimeRouter from "@routes/kuramanime.routes.js";
 import oploverzRouter from "@routes/oploverz.routes.js";
+import kusonimeRouter from "@routes/kusonime.routes.js";
 import setPayload from "@helpers/setPayload.js";
 import cors from "cors";
 
@@ -38,6 +39,13 @@ app.get("/", (req, res) => {
       pathParams: [],
       queryParams: [],
     },
+    {
+      method: "GET",
+      path: "/kusonime",
+      description: "Kusonime (batch download)",
+      pathParams: [],
+      queryParams: [],
+    },
   ];
 
   res.json(
@@ -51,6 +59,7 @@ app.use("/otakudesu", otakudesuRouter);
 app.use("/kuramanime", kuramanimeRouter);
 app.use("/samehadaku", samehadakuRouter);
 app.use("/oploverz", oploverzRouter);
+app.use("/kusonime", kusonimeRouter);
 
 app.use(errorHandler);
 
