@@ -5,11 +5,13 @@ export default async function getHTML(baseUrl, pathname, ref, sanitize = false) 
     const url = new URL(pathname, baseUrl);
     const headers = {
         "User-Agent": userAgent,
+        "Accept-Language": "id-ID,id;q=0.9,en;q=0.8",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     };
     if (ref) {
-        headers.Refferer = ref.startsWith("http") ? ref : new URL(ref, baseUrl).toString();
+        headers.Referer = ref.startsWith("http") ? ref : new URL(ref, baseUrl).toString();
     }
-    const response = await fetch(url, { headers, redirect: "manual" });
+    const response = await fetch(url, { headers, redirect: "follow" });
     if (!response.ok) {
         response.status > 399 ? errorinCuy(response.status) : errorinCuy(404);
     }

@@ -38,6 +38,13 @@ app.get("/", (req, res) => {
         },
         {
             method: "GET",
+            path: "/samehadaku",
+            description: "Samehadaku",
+            pathParams: [],
+            queryParams: [],
+        },
+        {
+            method: "GET",
             path: "/kusonime",
             description: "Kusonime (batch download)",
             pathParams: [],
